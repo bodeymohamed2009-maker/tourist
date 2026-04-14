@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My QR Health ID – SafeTour Health</title>
+  <meta name="description" content="Download and manage your QR Emergency Health ID. Show this code to medical personnel in Egypt for instant access to your health profile." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <!-- QRCode.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2z" fill="#0ea5e9"/><path d="M16 8v16M8 16h16" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <span class="logo-text">SafeTour<span class="logo-accent">Health</span></span>
+    </a>
+    <div class="nav-actions">
+      <button class="lang-toggle" onclick="toggleLang()"><span class="lang-icon">🌐</span><span id="langLabel">العربية</span></button>
+      <a href="dashboard.html" class="btn btn-outline" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</a>
+      <a href="emergency.html" class="btn btn-primary" data-en="🚨 Emergency" data-ar="🚨 طوارئ">🚨 Emergency</a>
+    </div>
+  </div>
+</nav>
+
+<div class="qr-page">
+  <div class="qr-container">
+    <!-- Top Info -->
+    <div style="text-align:center; margin-bottom: 32px; animation: fadeInUp 0.5s ease both;">
+      <div class="section-badge" data-en="🔐 Encrypted Health ID" data-ar="🔐 هوية صحية مشفرة">🔐 Encrypted Health ID</div>
+      <h1 style="margin: 16px 0 8px;" data-en="Your Emergency Health ID" data-ar="هويتك الصحية الطارئة">Your Emergency Health ID</h1>
+      <p data-en="Show or scan this QR code for instant access to your medical profile." data-ar="أظهر أو امسح رمز QR هذا للوصول الفوري إلى ملفك الطبي.">Show or scan this QR code for instant access to your medical profile.</p>
+    </div>
+
+    <div class="qr-card">
+      <div class="qr-display-area">
+        <div id="qrCode"></div>
+        <div class="qr-badge-overlay" data-en="🏥 SafeTour Health – Emergency ID" data-ar="🏥 SafeTour Health – هوية طارئة">🏥 SafeTour Health – Emergency ID</div>
+      </div>
+
+      <div class="qr-user-info">
+        <div class="qr-user-name" id="qrUserName">--</div>
+        <div class="qr-user-sub" id="qrUserNat">-- • Loading...</div>
+        <div class="qr-user-meta">
+          <div class="qr-blood" id="qrBlood">🩸 --</div>
+          <div class="risk-badge" id="qrRisk">--</div>
+        </div>
+      </div>
+
+      <div class="qr-actions">
+        <button class="btn-qr-download" onclick="downloadQR()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-en="Download PNG" data-ar="تنزيل PNG">Download PNG</span>
+        </button>
+        <button class="btn-qr-share" onclick="shareQR()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span data-en="Share QR" data-ar="مشاركة QR">Share QR</span>
+        </button>
+        <button class="btn-qr-wallet" onclick="addToWallet()">
+          📱 <span data-en="Add to Wallet" data-ar="إضافة للمحفظة">Add to Wallet</span>
+        </button>
+      </div>
+
+      <div class="qr-tip-box">
+        <span>💡</span>
+        <span data-en="Tip: Print and keep this QR code with you at all times. Medical teams in Egypt can scan it instantly — even without internet connectivity." data-ar="نصيحة: اطبع واحتفظ بهذا الرمز معك دائماً. الفرق الطبية في مصر يمكنها مسحه فوراً — حتى بدون اتصال بالإنترنت.">Tip: Print and keep this QR code with you at all times. Medical teams in Egypt can scan it instantly — even without internet connectivity.</span>
+      </div>
+
+      <!-- QR ID & Validity -->
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px;">
+        <div style="padding:14px; background:rgba(30,41,59,0.5); border:1px solid var(--border-subtle); border-radius:var(--r-md); text-align:center;">
+          <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:4px;" data-en="QR ID" data-ar="معرف QR">QR ID</div>
+          <div style="font-size:0.9rem; font-weight:700; color:var(--sky-400); font-family:monospace;" id="qrIdDisplay">ST-</div>
+        </div>
+        <div style="padding:14px; background:rgba(30,41,59,0.5); border:1px solid var(--border-subtle); border-radius:var(--r-md); text-align:center;">
+          <div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:4px;" data-en="Valid Until" data-ar="صالح حتى">Valid Until</div>
+          <div style="font-size:0.9rem; font-weight:700; color:var(--green-400);" id="qrExpiry">--</div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div style="display:flex; justify-content:center; gap:16px; margin-top:28px; padding-top:24px; border-top:1px solid var(--border-subtle);">
+        <a href="analysis.html" style="font-size:0.85rem; color:var(--text-muted); display:flex; align-items:center; gap:6px;">
+          ← <span data-en="View Risk Analysis" data-ar="عرض تحليل المخاطر">View Risk Analysis</span>
+        </a>
+        <a href="dashboard.html" class="btn btn-primary" style="font-size:0.85rem; padding:10px 20px;">
+          <span data-en="Go to Dashboard" data-ar="الذهاب للوحة التحكم">Go to Dashboard</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/core/firebase-init.js"></script>
+<script src="js/ui/toasts.js"></script>
+<script src="js/ui/handlers.js"></script>
+<script src="js/modules/risk.js"></script>
+<script src="js/qr.js"></script>
+</body>
+</html>

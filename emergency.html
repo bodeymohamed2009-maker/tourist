@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🚨 Emergency Profile – SafeTour Health</title>
+  <meta name="description" content="Emergency medical profile. Critical information for first responders. Blood type, allergies, medications, emergency contacts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/emergency.css" />
+</head>
+<body class="emergency-body">
+
+<!-- Emergency Header Bar -->
+<div class="emergency-header-bar">
+  <div class="ehb-pulse"></div>
+  <div class="ehb-content">
+    <span>🚨</span>
+    <span data-en="EMERGENCY MEDICAL PROFILE — SafeTour Health" data-ar="الملف الطبي الطارئ — SafeTour Health">EMERGENCY MEDICAL PROFILE — SafeTour Health</span>
+    <span>🚨</span>
+  </div>
+</div>
+
+<div class="emergency-page">
+  <!-- Emergency Top Card -->
+  <div class="emergency-identity-card">
+    <div class="eic-ribbon">
+      <span data-en="EMERGENCY" data-ar="طوارئ">EMERGENCY</span>
+    </div>
+    
+    <div class="eic-layout">
+      <div class="eic-avatar-wrap">
+        <div class="eic-avatar" id="eicAvatar">?</div>
+        <div class="eic-avatar-ring"></div>
+      </div>
+      
+      <div class="eic-info">
+        <div class="eic-name" id="eicName">--</div>
+        <div class="eic-meta" id="eicMeta">
+          <span id="eicAge">Age --</span>
+          <span class="meta-sep">•</span>
+          <span id="eicNat">--</span>
+          <span class="meta-sep">•</span>
+          <span id="eicGender">--</span>
+        </div>
+        <div class="eic-badges">
+          <div class="blood-badge" id="ericBloodBadge">🩸 --</div>
+          <div class="risk-badge" id="ericRiskBadge">⚪ --</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Big Call Button -->
+    <div class="emergency-call-section">
+      <a href="tel:123" class="big-emergency-btn" id="callEmergencyBtn">
+        <div class="beb-ring"></div>
+        <div class="beb-content">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span data-en="CALL EMERGENCY 123" data-ar="اتصل بالطوارئ 123">CALL EMERGENCY 123</span>
+        </div>
+      </a>
+      <div class="secondary-call-links">
+        <a href="tel:122" class="secondary-call">👮 <span data-en="Police 122" data-ar="الشرطة 122">Police 122</span></a>
+        <a href="tel:180" class="secondary-call">🚒 <span data-en="Fire 180" data-ar="الإطفاء 180">Fire 180</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Critical Info Grid -->
+  <div class="critical-grid">
+    <!-- BLOOD TYPE -->
+    <div class="critical-card critical-blood">
+      <div class="cc-icon">🩸</div>
+      <div class="cc-label" data-en="BLOOD TYPE" data-ar="فصيلة الدم">BLOOD TYPE</div>
+      <div class="cc-value" id="ccBloodType">--</div>
+      <div class="cc-note" data-en="For transfusions" data-ar="للنقل الدموي">For transfusions</div>
+    </div>
+
+    <!-- ALLERGIES -->
+    <div class="critical-card critical-allergy">
+      <div class="cc-icon">⚠️</div>
+      <div class="cc-label" data-en="ALLERGIES" data-ar="الحساسية">ALLERGIES</div>
+      <div class="cc-allergy-list" id="ccAllergies">
+        <span class="cc-none" data-en="None reported" data-ar="لا يوجد">None reported</span>
+      </div>
+    </div>
+
+    <!-- MEDICATIONS -->
+    <div class="critical-card critical-meds">
+      <div class="cc-icon">💊</div>
+      <div class="cc-label" data-en="MEDICATIONS" data-ar="الأدوية">MEDICATIONS</div>
+      <div class="cc-meds-list" id="ccMeds">
+        <span class="cc-none" data-en="None listed" data-ar="لا يوجد">None listed</span>
+      </div>
+    </div>
+
+    <!-- CONDITIONS -->
+    <div class="critical-card critical-conditions">
+      <div class="cc-icon">🏥</div>
+      <div class="cc-label" data-en="MEDICAL CONDITIONS" data-ar="الحالات الطبية">MEDICAL CONDITIONS</div>
+      <div class="cc-conditions-list" id="ccConditions">
+        <span class="cc-none" data-en="None reported" data-ar="لا يوجد">None reported</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emergency Contact -->
+  <div class="emergency-contact-card">
+    <div class="ecc-header">
+      <div class="ecc-icon">📞</div>
+      <h3 data-en="Emergency Contact" data-ar="جهة الاتصال الطارئة">Emergency Contact</h3>
+    </div>
+    <div class="ecc-content">
+      <div class="ecc-person">
+        <div class="ecc-avatar" id="eccAvatar">?</div>
+        <div class="ecc-info">
+          <div class="ecc-name" id="eccName">--</div>
+          <div class="ecc-relation" id="eccRelation">--</div>
+        </div>
+        <a href="#" class="ecc-call-btn" id="eccCallBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span id="eccPhone">--</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Insurance Info -->
+  <div class="insurance-emergency-card" id="insuranceCard" style="display:none;">
+    <div class="iec-header">
+      <div class="iec-icon">🛡️</div>
+      <h3 data-en="Travel Insurance" data-ar="تأمين السفر">Travel Insurance</h3>
+    </div>
+    <div class="iec-content">
+      <div class="iec-row">
+        <span class="iec-label" data-en="Provider:" data-ar="الشركة:">Provider:</span>
+        <span class="iec-value" id="insProviderEmg">--</span>
+      </div>
+      <div class="iec-row">
+        <span class="iec-label" data-en="Policy No:" data-ar="رقم البوليصة:">Policy No:</span>
+        <span class="iec-value" id="insPolicyEmg" style="font-family:monospace;">--</span>
+      </div>
+      <a href="#" class="iec-call-btn" id="insPhoneLink">
+        📞 <span id="insPhoneEmg" data-en="Call Insurance" data-ar="اتصل بالتأمين">Call Insurance</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Passport / ID Info -->
+  <div class="passport-card">
+    <div class="pc-label" data-en="🪪 Passport / ID Number" data-ar="🪪 رقم جواز السفر / الهوية">🪪 Passport / ID Number</div>
+    <div class="pc-num" id="pcPassportNum" data-en="Not provided" data-ar="غير محدد">Not provided</div>
+    <div class="pc-note" data-en="For identification purposes" data-ar="لأغراض التحقق من الهوية">For identification purposes</div>
+  </div>
+
+  <!-- Footer note -->
+  <div class="emergency-footer-note">
+    <div class="efn-logo">
+      <svg viewBox="0 0 32 32" fill="none" width="24" height="24"><path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2z" fill="#0ea5e9"/><path d="M16 8v16M8 16h16" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+    </div>
+    <div>
+      <div class="efn-brand">SafeTour Health — www.safetourhealth.eg</div>
+      <div class="efn-text" data-en="This is an official medical emergency profile. Data is encrypted and verified." data-ar="هذا ملف طارئ طبي رسمي. البيانات مشفرة ومعتمدة.">This is an official medical emergency profile. Data is encrypted and verified.</div>
+    </div>
+  </div>
+</div>
+
+<script src="js/core/firebase-mock.js"></script>
+<script src="js/ui/toasts.js"></script>
+<script src="js/ui/handlers.js"></script>
+<script src="js/modules/risk.js"></script>
+<script src="js/emergency.js"></script>
+</body>
+</html>

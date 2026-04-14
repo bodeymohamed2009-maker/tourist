@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeTour Health – Your Health Passport in Egypt</title>
+  <meta name="description" content="SafeTour Health is Egypt's premier digital health passport system for tourists. Generate your QR-based Emergency Health ID, access emergency services, and travel safely." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2z" fill="#0ea5e9"/>
+          <path d="M16 8v16M8 16h16" stroke="white" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">SafeTour<span class="logo-accent">Health</span></span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#features" class="nav-link" data-en="Features" data-ar="المميزات">Features</a>
+      <a href="#how-it-works" class="nav-link" data-en="How It Works" data-ar="كيف يعمل">How It Works</a>
+      <a href="#hospitals" class="nav-link" data-en="Partners" data-ar="الشركاء">Partners</a>
+      <a href="emergency.html" class="nav-link emergency-nav" data-en="🚨 Emergency" data-ar="🚨 طوارئ">🚨 Emergency</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="lang-toggle" id="langToggle" onclick="toggleLang()">
+        <span class="lang-icon">🌐</span>
+        <span id="langLabel">العربية</span>
+      </button>
+      <a href="auth.html" class="btn btn-outline" data-en="Sign In" data-ar="تسجيل الدخول">Sign In</a>
+      <a href="auth.html" class="btn btn-primary" data-en="Get Started" data-ar="ابدأ الآن">Get Started</a>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span data-en="Egypt's #1 Medical Tourism Safety Platform" data-ar="المنصة الأولى لسلامة السياحة الطبية في مصر">Egypt's #1 Medical Tourism Safety Platform</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span data-en="Your Health Passport" data-ar="جواز صحتك">Your Health Passport</span>
+        <span class="hero-title-accent" data-en="in Egypt" data-ar="في مصر">in Egypt</span>
+      </h1>
+
+      <p class="hero-subtitle" data-en="Carry your complete medical profile as a QR code. Hospitals across Egypt can access your emergency information instantly — saving precious time when it matters most." data-ar="احمل ملفك الطبي الكامل كرمز QR. يمكن للمستشفيات في جميع أنحاء مصر الوصول إلى معلوماتك الطارئة على الفور — مما يوفر الوقت الثمين عند الحاجة.">
+        Carry your complete medical profile as a QR code. Hospitals across Egypt can access your emergency information instantly — saving precious time when it matters most.
+      </p>
+
+      <div class="hero-actions">
+        <a href="register.html" class="btn btn-hero-primary" id="cta-create">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          <span data-en="Create My Health ID" data-ar="أنشئ هويتي الصحية">Create My Health ID</span>
+        </a>
+        <a href="scanner.html" class="btn btn-hero-secondary" id="cta-scan">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h7v7"/></svg>
+          <span data-en="Scan QR Code" data-ar="مسح رمز QR">Scan QR Code</span>
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number">50K+</div>
+          <div class="stat-label" data-en="Tourists Protected" data-ar="سائح محمي">Tourists Protected</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-number">200+</div>
+          <div class="stat-label" data-en="Partner Hospitals" data-ar="مستشفى شريك">Partner Hospitals</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label" data-en="Emergency Support" data-ar="دعم طوارئ">Emergency Support</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="phone-mockup">
+        <div class="phone-screen">
+          <div class="phone-status-bar">
+            <span>9:41</span>
+            <span>●●● 📶 🔋</span>
+          </div>
+          <div class="phone-app">
+            <div class="phone-app-header">
+              <div class="phone-logo-mini">
+                <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="10" fill="#0ea5e9"/><path d="M10 5v10M5 10h10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <span class="phone-app-name">SafeTour Health</span>
+            </div>
+            <div class="phone-qr-display">
+              <div class="qr-placeholder">
+                <div class="qr-corner qr-tl"></div>
+                <div class="qr-corner qr-tr"></div>
+                <div class="qr-corner qr-bl"></div>
+                <div class="qr-corner qr-br"></div>
+                <div class="qr-grid-sim"></div>
+                <div class="qr-center-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2"><path d="M12 21.7C17.3 17 22 13 22 9a10 10 0 10-20 0c0 4 4.7 8 10 12.7z"/><circle cx="12" cy="9" r="3"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="phone-profile-strip">
+              <div class="phone-avatar">JD</div>
+              <div class="phone-profile-info">
+                <div class="phone-name">John Doe</div>
+                <div class="phone-details">
+                  <span class="phone-blood">🩸 A+</span>
+                  <span class="phone-risk risk-low">● Low Risk</span>
+                </div>
+              </div>
+            </div>
+            <div class="phone-emergency-btn">
+              🚨 Emergency Call
+            </div>
+          </div>
+        </div>
+        <div class="phone-glow"></div>
+      </div>
+
+      <div class="floating-cards">
+        <div class="floating-card card-secure">
+          <div class="fc-icon">🔐</div>
+          <div class="fc-text">
+            <div class="fc-title" data-en="256-bit Encrypted" data-ar="مشفر 256-بت">256-bit Encrypted</div>
+            <div class="fc-sub" data-en="Your data is safe" data-ar="بياناتك آمنة">Your data is safe</div>
+          </div>
+        </div>
+        <div class="floating-card card-hospital">
+          <div class="fc-icon">🏥</div>
+          <div class="fc-text">
+            <div class="fc-title" data-en="Hospital Ready" data-ar="جاهز للمستشفى">Hospital Ready</div>
+            <div class="fc-sub" data-en="200+ hospitals" data-ar="200+ مستشفى">200+ hospitals</div>
+          </div>
+        </div>
+        <div class="floating-card card-emergency">
+          <div class="fc-icon">⚡</div>
+          <div class="fc-text">
+            <div class="fc-title" data-en="Instant Access" data-ar="وصول فوري">Instant Access</div>
+            <div class="fc-sub" data-en="Scan & view in 1 sec" data-ar="مسح وعرض في ثانية">Scan & view in 1 sec</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <div class="scroll-dot"></div>
+    <span data-en="Scroll to explore" data-ar="اسحب للاستكشاف">Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ===== TRUST INDICATORS ===== -->
+<section class="trust-section">
+  <div class="container">
+    <p class="trust-label" data-en="Trusted & Certified By" data-ar="موثوق ومعتمد من">Trusted & Certified By</p>
+    <div class="trust-logos">
+      <div class="trust-logo-item">
+        <div class="trust-logo-icon">🏛️</div>
+        <span data-en="Egypt Ministry of Health" data-ar="وزارة الصحة المصرية">Egypt Ministry of Health</span>
+      </div>
+      <div class="trust-logo-item">
+        <div class="trust-logo-icon">🌍</div>
+        <span data-en="WHO Compliant" data-ar="متوافق مع منظمة الصحة العالمية">WHO Compliant</span>
+      </div>
+      <div class="trust-logo-item">
+        <div class="trust-logo-icon">🔒</div>
+        <span data-en="HIPAA Secure" data-ar="آمن HIPAA">HIPAA Secure</span>
+      </div>
+      <div class="trust-logo-item">
+        <div class="trust-logo-icon">✈️</div>
+        <span data-en="Tourism Authority" data-ar="هيئة السياحة">Tourism Authority</span>
+      </div>
+      <div class="trust-logo-item">
+        <div class="trust-logo-icon">🚑</div>
+        <span data-en="Emergency Services" data-ar="خدمات الطوارئ">Emergency Services</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features-section" id="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge" data-en="Core Features" data-ar="المميزات الأساسية">Core Features</div>
+      <h2 class="section-title" data-en="Everything You Need for Safe Travel" data-ar="كل ما تحتاجه للسفر الآمن">Everything You Need for Safe Travel</h2>
+      <p class="section-sub" data-en="A complete health safety ecosystem designed specifically for tourists in Egypt." data-ar="نظام أمان صحي متكامل مصمم خصيصاً للسياح في مصر.">A complete health safety ecosystem designed specifically for tourists in Egypt.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card feat-primary">
+        <div class="feat-icon-wrap feat-blue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h7v7"/></svg>
+        </div>
+        <h3 data-en="QR Health ID" data-ar="هوية QR الصحية">QR Health ID</h3>
+        <p data-en="Generate a unique QR code that carries your complete medical profile. Works offline and online." data-ar="أنشئ رمز QR فريد يحمل ملفك الطبي الكامل. يعمل دون اتصال وبالإنترنت.">Generate a unique QR code that carries your complete medical profile. Works offline and online.</p>
+        <a href="register.html" class="feat-link" data-en="Create your ID →" data-ar="أنشئ هويتك →">Create your ID →</a>
+      </div>
+
+      <div class="feature-card">
+        <div class="feat-icon-wrap feat-green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+        </div>
+        <h3 data-en="AI Risk Analysis" data-ar="تحليل المخاطر بالذكاء الاصطناعي">AI Risk Analysis</h3>
+        <p data-en="Smart algorithm analyzes your medical data and assigns a real-time health risk level for emergency preparedness." data-ar="خوارزمية ذكية تحلل بياناتك الطبية وتحدد مستوى المخاطرة الصحية في الوقت الفعلي.">Smart algorithm analyzes your medical data and assigns a real-time health risk level for emergency preparedness.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feat-icon-wrap feat-red">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18.364 4.636a9 9 0 010 12.728M15.536 7.464a5 5 0 010 7.072M6.343 17.657a9 9 0 010-12.728M9.172 16.243a5 5 0 010-7.071"/><circle cx="12" cy="12" r="1"/></svg>
+        </div>
+        <h3 data-en="Emergency Mode" data-ar="وضع الطوارئ">Emergency Mode</h3>
+        <p data-en="One-tap emergency profile visible to first responders with critical information — blood type, allergies, contacts." data-ar="ملف طوارئ بنقرة واحدة مرئي للمسعفين بالمعلومات الحيوية — فصيلة الدم، الحساسية، جهات الاتصال.">One-tap emergency profile visible to first responders with critical information — blood type, allergies, contacts.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feat-icon-wrap feat-purple">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 data-en="Bank-Level Security" data-ar="أمان بمستوى البنوك">Bank-Level Security</h3>
+        <p data-en="AES-256 encryption protects your data. HIPAA-compliant storage ensures privacy at every step." data-ar="تشفير AES-256 يحمي بياناتك. التخزين المتوافق مع HIPAA يضمن الخصوصية في كل خطوة.">AES-256 encryption protects your data. HIPAA-compliant storage ensures privacy at every step.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feat-icon-wrap feat-orange">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        </div>
+        <h3 data-en="24/7 Emergency Line" data-ar="خط طوارئ 24/7">24/7 Emergency Line</h3>
+        <p data-en="Instant connection to Egypt's emergency services directly from your health profile with one tap." data-ar="اتصال فوري بخدمات الطوارئ المصرية مباشرة من ملفك الصحي بنقرة واحدة.">Instant connection to Egypt's emergency services directly from your health profile with one tap.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feat-icon-wrap feat-teal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <h3 data-en="Offline First" data-ar="يعمل بدون إنترنت">Offline First</h3>
+        <p data-en="Your QR code works even without internet. Emergency personnel can scan and view your data anywhere in Egypt." data-ar="رمز QR يعمل حتى بدون إنترنت. يمكن للمسعفين مسح وعرض بياناتك في أي مكان في مصر.">Your QR code works even without internet. Emergency personnel can scan and view your data anywhere in Egypt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SMART EMERGENCY INSIGHT SYSTEM ===== -->
+<section class="smart-insight-section" id="smart-insight">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge emergency-badge" data-en="🧠 AI-Powered" data-ar="🧠 مدعوم بالذكاء الاصطناعي">🧠 AI-Powered</div>
+      <h2 class="section-title" data-en="Smart Emergency Insight System" data-ar="نظام الرؤية الطارئة الذكي">Smart Emergency Insight System</h2>
+      <p class="section-sub" data-en="Real-time health risk scoring and emergency readiness — powered by intelligent medical analysis." data-ar="تقييم المخاطر الصحية في الوقت الفعلي والاستعداد للطوارئ — مدعوم بالتحليل الطبي الذكي.">Real-time health risk scoring and emergency readiness — powered by intelligent medical analysis.</p>
+    </div>
+
+    <div class="insight-panel">
+      <div class="insight-left">
+        <div class="risk-gauge-container">
+          <div class="risk-gauge">
+            <svg viewBox="0 0 200 120" class="gauge-svg">
+              <defs>
+                <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#22c55e"/>
+                  <stop offset="50%" style="stop-color:#f59e0b"/>
+                  <stop offset="100%" style="stop-color:#ef4444"/>
+                </linearGradient>
+              </defs>
+              <path d="M 20 100 A 80 80 0 0 1 180 100" stroke="#1e293b" stroke-width="16" fill="none" stroke-linecap="round"/>
+              <path d="M 20 100 A 80 80 0 0 1 180 100" stroke="url(#gaugeGrad)" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="180" class="gauge-arc" id="gaugeArc"/>
+              <line x1="100" y1="100" x2="145" y2="40" stroke="white" stroke-width="3" stroke-linecap="round" class="gauge-needle" id="gaugeNeedle"/>
+              <circle cx="100" cy="100" r="8" fill="#0ea5e9"/>
+            </svg>
+            <div class="gauge-label">
+              <span class="gauge-value" id="gaugeValue">--</span>
+              <span class="gauge-sub" data-en="Risk Level" data-ar="مستوى الخطر">Risk Level</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="risk-demo-controls">
+          <p class="demo-label" data-en="Preview Risk Levels:" data-ar="معاينة مستويات الخطر:">Preview Risk Levels:</p>
+          <div class="demo-btns">
+            <button class="demo-btn demo-low" onclick="setRiskDemo('low')" data-en="🟢 Low" data-ar="🟢 منخفض">🟢 Low</button>
+            <button class="demo-btn demo-med" onclick="setRiskDemo('medium')" data-en="🟡 Medium" data-ar="🟡 متوسط">🟡 Medium</button>
+            <button class="demo-btn demo-high active" onclick="setRiskDemo('high')" data-en="🔴 High" data-ar="🔴 عالٍ">🔴 High</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-right">
+        <div class="insight-metrics">
+          <div class="metric-item">
+            <div class="metric-icon metric-blue">🩸</div>
+            <div class="metric-info">
+              <div class="metric-title" data-en="Blood Type Compatibility" data-ar="توافق فصيلة الدم">Blood Type Compatibility</div>
+              <div class="metric-bar-wrap"><div class="metric-bar" style="--w:92%; --c:#0ea5e9"></div></div>
+              <div class="metric-val">92%</div>
+            </div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-icon metric-green">💊</div>
+            <div class="metric-info">
+              <div class="metric-title" data-en="Medication Safety" data-ar="أمان الدواء">Medication Safety</div>
+              <div class="metric-bar-wrap"><div class="metric-bar" style="--w:78%; --c:#22c55e"></div></div>
+              <div class="metric-val">78%</div>
+            </div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-icon metric-orange">⚠️</div>
+            <div class="metric-info">
+              <div class="metric-title" data-en="Allergy Alert Level" data-ar="مستوى تحذير الحساسية">Allergy Alert Level</div>
+              <div class="metric-bar-wrap"><div class="metric-bar" style="--w:55%; --c:#f59e0b"></div></div>
+              <div class="metric-val">55%</div>
+            </div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-icon metric-red">🏥</div>
+            <div class="metric-info">
+              <div class="metric-title" data-en="Emergency Readiness" data-ar="الاستعداد للطوارئ">Emergency Readiness</div>
+              <div class="metric-bar-wrap"><div class="metric-bar" style="--w:88%; --c:#22c55e"></div></div>
+              <div class="metric-val">88%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-action-box" id="insightBox">
+          <div class="iab-icon">🔴</div>
+          <div class="iab-content">
+            <h4 data-en="High Risk Profile Detected" data-ar="تم اكتشاف ملف مخاطر عالٍ">High Risk Profile Detected</h4>
+            <p data-en="Based on your medical data, advanced emergency precautions are recommended. Partner hospitals have been alerted to your profile." data-ar="بناءً على بياناتك الطبية، يُنصح باتخاذ احتياطات طوارئ متقدمة. تم تنبيه المستشفيات الشريكة لملفك.">Based on your medical data, advanced emergency precautions are recommended. Partner hospitals have been alerted to your profile.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="how-section" id="how-it-works">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge" data-en="Simple Process" data-ar="عملية بسيطة">Simple Process</div>
+      <h2 class="section-title" data-en="Up and Running in 3 Minutes" data-ar="جاهز في 3 دقائق">Up and Running in 3 Minutes</h2>
+    </div>
+
+    <div class="steps-container">
+      <div class="step-connector"></div>
+      <div class="step-item">
+        <div class="step-number">01</div>
+        <div class="step-card">
+          <div class="step-icon">📋</div>
+          <h3 data-en="Fill Medical Form" data-ar="أكمل النموذج الطبي">Fill Medical Form</h3>
+          <p data-en="Enter your personal details, medical history, allergies, and emergency contacts in our secure multi-step form." data-ar="أدخل بياناتك الشخصية والتاريخ الطبي والحساسية وجهات الاتصال الطارئة في نموذجنا الآمن متعدد الخطوات.">Enter your personal details, medical history, allergies, and emergency contacts in our secure multi-step form.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">02</div>
+        <div class="step-card">
+          <div class="step-icon">🤖</div>
+          <h3 data-en="AI Risk Assessment" data-ar="تقييم المخاطر بالذكاء الاصطناعي">AI Risk Assessment</h3>
+          <p data-en="Our smart system instantly analyzes your medical profile and generates a personalized risk level and emergency preparedness score." data-ar="يحلل نظامنا الذكي ملفك الطبي فوراً ويولد مستوى مخاطرة شخصياً ونتيجة الاستعداد للطوارئ.">Our smart system instantly analyzes your medical profile and generates a personalized risk level and emergency preparedness score.</p>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-number">03</div>
+        <div class="step-card">
+          <div class="step-icon">📱</div>
+          <h3 data-en="Get Your QR Health ID" data-ar="احصل على هويتك الصحية QR">Get Your QR Health ID</h3>
+          <p data-en="Download, print, or add to your digital wallet. First responders in Egypt can scan it to access your critical medical info instantly." data-ar="نزّل أو اطبع أو أضف إلى محفظتك الرقمية. يمكن للمسعفين في مصر مسحه للوصول إلى معلوماتك الطبية الحيوية فوراً.">Download, print, or add to your digital wallet. First responders in Egypt can scan it to access your critical medical info instantly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA SECTION ===== -->
+<section class="cta-section">
+  <div class="cta-bg">
+    <div class="cta-orb cta-orb-1"></div>
+    <div class="cta-orb cta-orb-2"></div>
+  </div>
+  <div class="container">
+    <div class="cta-content">
+      <div class="cta-icon-big">🏥</div>
+      <h2 data-en="Your Safety is Our Mission" data-ar="سلامتك هي مهمتنا">Your Safety is Our Mission</h2>
+      <p data-en="Join thousands of tourists who travel Egypt with confidence, knowing their medical information is always accessible." data-ar="انضم إلى آلاف السياح الذين يسافرون في مصر بثقة، مع العلم أن معلوماتهم الطبية متاحة دائماً.">Join thousands of tourists who travel Egypt with confidence, knowing their medical information is always accessible.</p>
+      <div class="cta-actions">
+        <a href="register.html" class="btn btn-cta-primary" data-en="Create My Health ID — Free" data-ar="أنشئ هويتي الصحية — مجاناً">Create My Health ID — Free</a>
+        <a href="emergency.html" class="btn btn-cta-emergency" data-en="🚨 Emergency Access" data-ar="🚨 وصول الطوارئ">🚨 Emergency Access</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">
+          <div class="logo-icon logo-icon-sm">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2z" fill="#0ea5e9"/><path d="M16 8v16M8 16h16" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <span class="logo-text">SafeTour<span class="logo-accent">Health</span></span>
+        </a>
+        <p data-en="Egypt's premier digital health passport system for medical tourists." data-ar="نظام جواز الصحة الرقمي الأول في مصر للسياح الطبيين.">Egypt's premier digital health passport system for medical tourists.</p>
+        <div class="footer-social">
+          <a href="#" class="social-icon">📘</a>
+          <a href="#" class="social-icon">🐦</a>
+          <a href="#" class="social-icon">📸</a>
+          <a href="#" class="social-icon">💼</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Platform" data-ar="المنصة">Platform</h4>
+        <a href="register.html" data-en="Create Health ID" data-ar="إنشاء هوية صحية">Create Health ID</a>
+        <a href="dashboard.html" data-en="My Dashboard" data-ar="لوحة التحكم">My Dashboard</a>
+        <a href="qr.html" data-en="QR Generator" data-ar="مولد QR">QR Generator</a>
+        <a href="emergency.html" data-en="Emergency Profile" data-ar="ملف الطوارئ">Emergency Profile</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Resources" data-ar="الموارد">Resources</h4>
+        <a href="#" data-en="Partner Hospitals" data-ar="المستشفيات الشريكة">Partner Hospitals</a>
+        <a href="#" data-en="Travel Safety Tips" data-ar="نصائح السفر الآمن">Travel Safety Tips</a>
+        <a href="#" data-en="Medical Guide Egypt" data-ar="الدليل الطبي مصر">Medical Guide Egypt</a>
+        <a href="#" data-en="Emergency Numbers" data-ar="أرقام الطوارئ">Emergency Numbers</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Emergency" data-ar="الطوارئ">Emergency</h4>
+        <div class="emergency-nums">
+          <div class="en-item">
+            <span class="en-icon">🚑</span>
+            <div><div class="en-label" data-en="Ambulance" data-ar="إسعاف">Ambulance</div><div class="en-num">123</div></div>
+          </div>
+          <div class="en-item">
+            <span class="en-icon">🚒</span>
+            <div><div class="en-label" data-en="Fire & Rescue" data-ar="الإطفاء">Fire & Rescue</div><div class="en-num">180</div></div>
+          </div>
+          <div class="en-item">
+            <span class="en-icon">👮</span>
+            <div><div class="en-label" data-en="Police" data-ar="الشرطة">Police</div><div class="en-num">122</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 SafeTour Health. <span data-en="All rights reserved." data-ar="جميع الحقوق محفوظة.">All rights reserved.</span> | 🔒 <span data-en="HIPAA Compliant" data-ar="متوافق مع HIPAA">HIPAA Compliant</span> | 🌐 <span data-en="Egypt" data-ar="مصر">Egypt</span></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/ui/handlers.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

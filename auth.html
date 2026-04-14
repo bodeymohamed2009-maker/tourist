@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeTour Health — Auth Portal</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <style>
+    .auth-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      background: var(--grad-hero);
+    }
+    .auth-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .auth-orb {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+    }
+    .auth-orb-1 { top: -100px; left: -100px; background: var(--sky-500); }
+    .auth-orb-2 { bottom: -100px; right: -100px; background: var(--red-500); }
+
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 10;
+      padding: 40px;
+      animation: fadeInUp 0.5s ease forwards;
+    }
+    .auth-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .auth-logo {
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+    .auth-tabs {
+      display: flex;
+      margin-bottom: 30px;
+      background: rgba(148, 163, 184, 0.08);
+      border-radius: var(--r-md);
+      padding: 4px;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      text-align: center;
+      border-radius: var(--r-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      transition: all var(--tr-fast);
+    }
+    .auth-tab.active {
+      background: var(--sky-500);
+      color: white;
+      box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3);
+    }
+    .social-auth {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      background: rgba(148, 163, 184, 0.05);
+      border: 1px solid var(--border-light);
+      border-radius: var(--r-md);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all var(--tr-fast);
+    }
+    .social-btn:hover { background: rgba(148, 163, 184, 0.12); }
+    
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border-subtle); }
+
+    .auth-footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .auth-footer a { color: var(--sky-400); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<div class="auth-page">
+  <div class="auth-bg">
+    <div class="auth-orb auth-orb-1"></div>
+    <div class="auth-orb auth-orb-2"></div>
+  </div>
+
+  <div class="auth-card glass-card">
+    <div class="auth-header">
+      <a href="index.html" class="nav-logo auth-logo">
+        <div class="logo-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2z" fill="#0ea5e9"/><path d="M16 8v16M8 16h16" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></div>
+        <span class="logo-text">SafeTour<span class="logo-accent">Health</span></span>
+      </a>
+      <h2 id="authTitle" data-en="Create an Account" data-ar="إنشاء حساب">Create an Account</h2>
+      <p id="authSubtitle" data-en="Join thousands of safe travelers in Egypt." data-ar="انضم لآلاف المسافرين الآمنين في مصر.">Join thousands of safe travelers in Egypt.</p>
+    </div>
+
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="tabRegister" onclick="toggleAuthMode('register')" data-en="Register" data-ar="تسجيل">Register</div>
+      <div class="auth-tab" id="tabLogin" onclick="toggleAuthMode('login')" data-en="Login" data-ar="دخول">Login</div>
+    </div>
+
+    <div class="social-auth">
+      <button class="social-btn"><span>G</span> Google</button>
+      <button class="social-btn"><span></span> Apple</button>
+    </div>
+
+    <div class="divider" data-en="Or continue with email" data-ar="أو استمر بالبريد">Or continue with email</div>
+
+    <form id="authForm" onsubmit="handleAuth(event)">
+      <div class="form-group" id="nameGroup">
+        <label class="form-label" data-en="Full Name" data-ar="الاسم بالكامل">Full Name</label>
+        <input type="text" id="authName" class="form-input" placeholder="John Doe">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label" data-en="Email Address" data-ar="البريد الإلكتروني">Email Address</label>
+        <input type="email" id="authEmail" class="form-input" placeholder="john@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" data-en="Password" data-ar="كلمة المرور">Password</label>
+        <input type="password" id="authPassword" class="form-input" placeholder="••••••••" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 14px;" id="authSubmitBtn">
+        <span data-en="Create Account" data-ar="إنشاء الحساب">Create Account</span>
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <span id="footerText" data-en="Already have an account?" data-ar="لديك حساب بالفعل؟">Already have an account?</span>
+      <a href="javascript:void(0)" id="footerLink" onclick="toggleAuthMode()" data-en="Login here" data-ar="سجل دخول هنا">Login here</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/lang.js"></script>
+<script type="module" src="js/core/firebase-init.js"></script>
+<script src="js/ui/toasts.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

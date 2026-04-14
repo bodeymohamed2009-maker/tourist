@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – SafeTour Health</title>
+  <meta name="description" content="Manage your SafeTour Health profile, view health summary, update medical data, and access your QR code." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2z" fill="#0ea5e9"/><path d="M16 8v16M8 16h16" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <span class="logo-text">SafeTour<span class="logo-accent">Health</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="analysis.html" class="nav-link" data-en="Risk Analysis" data-ar="تحليل المخاطر">Risk Analysis</a>
+      <a href="qr.html" class="nav-link" data-en="My QR Code" data-ar="رمز QR">My QR Code</a>
+      <a href="emergency.html" class="nav-link emergency-nav" data-en="🚨 Emergency" data-ar="🚨 طوارئ">🚨 Emergency</a>
+    </div>
+    <div class="nav-actions">
+      <button class="lang-toggle" onclick="toggleLang()"><span class="lang-icon">🌐</span><span id="langLabel">العربية</span></button>
+      <button class="btn btn-outline" onclick="logout()" data-en="Sign Out" data-ar="خروج">Sign Out</button>
+    </div>
+  </div>
+</nav>
+
+<div class="dashboard-page">
+  <div class="dashboard-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="db-sidebar">
+      <div class="db-user-card">
+        <div class="db-avatar" id="dbAvatar">?</div>
+        <div class="db-name" id="dbName">--</div>
+        <div class="db-nationality" id="dbNat">--</div>
+        <div class="db-risk-badge risk-low" id="dbRiskBadge">⚪ --</div>
+      </div>
+
+      <nav class="db-nav">
+        <div class="db-nav-item active" onclick="showSection('overview')" id="nav-overview">
+          <span class="db-nav-icon">🏠</span>
+          <span data-en="Overview" data-ar="نظرة عامة">Overview</span>
+        </div>
+        <div class="db-nav-item" onclick="showSection('health')" id="nav-health">
+          <span class="db-nav-icon">🏥</span>
+          <span data-en="Medical Profile" data-ar="الملف الطبي">Medical Profile</span>
+        </div>
+        <div class="db-nav-item" onclick="showSection('qr')" id="nav-qr">
+          <span class="db-nav-icon">📱</span>
+          <span data-en="QR Management" data-ar="إدارة QR">QR Management</span>
+        </div>
+        <div class="db-nav-item" onclick="showSection('travel')" id="nav-travel">
+          <span class="db-nav-icon">✈️</span>
+          <span data-en="Travel History" data-ar="سجل السفر">Travel History</span>
+        </div>
+        <div class="db-nav-item" onclick="window.location.href='analysis.html'" id="nav-analysis">
+          <span class="db-nav-icon">🤖</span>
+          <span data-en="Risk Analysis" data-ar="تحليل المخاطر">Risk Analysis</span>
+        </div>
+        <div class="db-nav-item" onclick="showSection('settings')" id="nav-settings">
+          <span class="db-nav-icon">⚙️</span>
+          <span data-en="Settings" data-ar="الإعدادات">Settings</span>
+        </div>
+      </nav>
+
+      <button class="db-emergency-btn" onclick="window.location.href='emergency.html'">
+        🚨 <span data-en="Emergency Profile" data-ar="ملف الطوارئ">Emergency Profile</span>
+      </button>
+    </aside>
+
+    <!-- ── MAIN CONTENT ── -->
+    <main class="db-main">
+
+      <!-- OVERVIEW SECTION -->
+      <div id="section-overview">
+        <!-- Welcome -->
+        <div class="db-section">
+          <div class="db-section-header">
+            <h2 class="db-section-title" id="welcomeTitle">👋 Welcome back!</h2>
+            <span class="db-section-action" onclick="window.location.href='register.html'" data-en="Update Profile →" data-ar="تحديث الملف →">Update Profile →</span>
+          </div>
+
+          <div class="summary-cards">
+            <div class="summary-card">
+              <div class="sc-icon">🩸</div>
+              <div class="sc-label" data-en="Blood Type" data-ar="فصيلة الدم">Blood Type</div>
+              <div class="sc-value" id="sc-blood">--</div>
+            </div>
+            <div class="summary-card">
+              <div class="sc-icon">⚠️</div>
+              <div class="sc-label" data-en="Allergies" data-ar="الحساسية">Allergies</div>
+              <div class="sc-value" id="sc-allergies">--</div>
+            </div>
+            <div class="summary-card">
+              <div class="sc-icon">🤖</div>
+              <div class="sc-label" data-en="Risk Level" data-ar="مستوى الخطر">Risk Level</div>
+              <div class="sc-value" id="sc-risk">--</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- QR Quick Access -->
+        <div class="db-section">
+          <div class="db-section-header">
+            <h2 class="db-section-title" data-en="📱 My Health ID QR" data-ar="📱 رمز QR الصحي">📱 My Health ID QR</h2>
+            <span class="db-section-action" onclick="window.location.href='qr.html'" data-en="Full View →" data-ar="عرض كامل →">Full View →</span>
+          </div>
+          <div class="qr-mini-card">
+            <div class="qr-mini-preview">
+              <div id="dbQrMini"></div>
+            </div>
+            <div class="qr-mini-info">
+              <h3 data-en="Emergency Health ID" data-ar="هوية صحية طارئة">Emergency Health ID</h3>
+              <p data-en="Scan this QR for instant medical profile access." data-ar="امسح هذا الرمز للوصول الفوري للملف الطبي.">Scan this QR for instant medical profile access.</p>
+              <div class="qr-mini-actions">
+                <a href="qr.html" class="btn-qr-view" data-en="View Full QR" data-ar="عرض QR">View Full QR</a>
+                <button class="btn-qr-dl" onclick="downloadQRMini()" data-en="Download" data-ar="تنزيل">Download</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="db-section">
+          <h2 class="db-section-title" style="margin-bottom:16px;" data-en="📊 Health Overview" data-ar="📊 نظرة صحية عامة">📊 Health Overview</h2>
+          <div style="display:grid; grid-template-columns: repeat(2,1fr); gap:12px;">
+            <div style="padding:16px; background:rgba(14,165,233,0.06); border:1px solid rgba(14,165,233,0.15); border-radius:var(--r-md);">
+              <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin-bottom:6px;" data-en="Profile Created" data-ar="تاريخ الإنشاء">Profile Created</div>
+              <div style="font-size:0.9rem; font-weight:700;" id="profileCreated">--</div>
+            </div>
+            <div style="padding:16px; background:rgba(34,197,94,0.06); border:1px solid rgba(34,197,94,0.15); border-radius:var(--r-md);">
+              <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin-bottom:6px;" data-en="QR Scans" data-ar="عمليات المسح">QR Scans</div>
+              <div style="font-size:0.9rem; font-weight:700; color:var(--green-400);">0 <span style="font-size:0.75rem; color:var(--text-muted);">this trip</span></div>
+            </div>
+            <div style="padding:16px; background:rgba(245,158,11,0.06); border:1px solid rgba(245,158,11,0.15); border-radius:var(--r-md);">
+              <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin-bottom:6px;" data-en="Medications" data-ar="الأدوية">Medications</div>
+              <div style="font-size:0.9rem; font-weight:700;" id="medicationCount">--</div>
+            </div>
+            <div style="padding:16px; background:rgba(139,92,246,0.06); border:1px solid rgba(139,92,246,0.15); border-radius:var(--r-md);">
+              <div style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin-bottom:6px;" data-en="Emergency Contact" data-ar="جهة الطوارئ">Emergency Contact</div>
+              <div style="font-size:0.9rem; font-weight:700;" id="ecSummary">--</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEDICAL PROFILE SECTION -->
+      <div id="section-health" class="hidden">
+        <div class="db-section">
+          <div class="db-section-header">
+            <h2 class="db-section-title" data-en="🏥 Medical Profile" data-ar="🏥 الملف الطبي">🏥 Medical Profile</h2>
+            <button class="btn-update" onclick="window.location.href='register.html'">
+              ✏️ <span data-en="Update" data-ar="تحديث">Update</span>
+            </button>
+          </div>
+          <div class="health-details" id="healthDetails">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- QR SECTION -->
+      <div id="section-qr" class="hidden">
+        <div class="db-section">
+          <h2 class="db-section-title" style="margin-bottom:20px;" data-en="📱 QR Code Management" data-ar="📱 إدارة رمز QR">📱 QR Code Management</h2>
+          <div style="display:flex; flex-direction:column; gap:16px;">
+            <div style="padding:24px; background:rgba(30,41,59,0.5); border:1px solid var(--border-subtle); border-radius:var(--r-lg); text-align:center;">
+              <div id="dbQrFull"></div>
+              <p style="font-size:0.82rem; margin-top:12px;" data-en="Your personal Emergency Health QR Code" data-ar="رمز QR الصحي الطارئ الخاص بك">Your personal Emergency Health QR Code</p>
+            </div>
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+              <a href="qr.html" class="btn btn-primary" data-en="Full View & Download" data-ar="عرض كامل وتنزيل">Full View & Download</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAVEL SECTION -->
+      <div id="section-travel" class="hidden">
+        <div class="db-section">
+          <h2 class="db-section-title" style="margin-bottom:20px;" data-en="✈️ Travel History" data-ar="✈️ سجل السفر">✈️ Travel History</h2>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="padding:24px; background:rgba(14,165,233,0.04); border:1px dashed rgba(14,165,233,0.2); border-radius:var(--r-lg); text-align:center;">
+              <div style="font-size:2rem; margin-bottom:8px;">✈️</div>
+              <h3 style="font-size:1rem; margin-bottom:6px;" data-en="Current Trip: Egypt" data-ar="الرحلة الحالية: مصر">Current Trip: Egypt</h3>
+              <p style="font-size:0.82rem;" data-en="Your profile is active and ready for emergency use across Egypt." data-ar="ملفك نشط وجاهز للاستخدام الطارئ في جميع أنحاء مصر.">Your profile is active and ready for emergency use across Egypt.</p>
+              <div style="margin-top:16px;">
+                <div class="risk-badge risk-low" style="display:inline-flex;">● Active</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS SECTION -->
+      <div id="section-settings" class="hidden">
+        <div class="db-section">
+          <h2 class="db-section-title" style="margin-bottom:20px;" data-en="⚙️ Settings" data-ar="⚙️ الإعدادات">⚙️ Settings</h2>
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:16px 20px; background:rgba(30,41,59,0.5); border:1px solid var(--border-subtle); border-radius:var(--r-md);">
+              <div>
+                <div style="font-size:0.9rem; font-weight:600;" data-en="Language" data-ar="اللغة">Language</div>
+                <div style="font-size:0.78rem; color:var(--text-muted);">English / العربية</div>
+              </div>
+              <button class="lang-toggle" onclick="toggleLang()"><span class="lang-icon">🌐</span> <span id="langLabelSettings">العربية</span></button>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; padding:16px 20px; background:rgba(30,41,59,0.5); border:1px solid var(--border-subtle); border-radius:var(--r-md);">
+              <div>
+                <div style="font-size:0.9rem; font-weight:600;" data-en="Update Medical Data" data-ar="تحديث البيانات الطبية">Update Medical Data</div>
+                <div style="font-size:0.78rem; color:var(--text-muted);" data-en="Edit your health profile" data-ar="تعديل ملفك الصحي">Edit your health profile</div>
+              </div>
+              <a href="register.html" class="btn btn-primary" style="font-size:0.82rem; padding:8px 16px;" data-en="Edit →" data-ar="تعديل →">Edit →</a>
+            </div>
+            <div style="padding:16px 20px; background:rgba(239,68,68,0.06); border:1px solid rgba(239,68,68,0.15); border-radius:var(--r-md);">
+              <div style="font-size:0.9rem; font-weight:600; color:var(--red-400); margin-bottom:6px;" data-en="Delete Account" data-ar="حذف الحساب">Delete Account</div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;" data-en="Permanently delete your health profile and QR code." data-ar="حذف ملفك الصحي ورمز QR نهائياً.">Permanently delete your health profile and QR code.</div>
+              <button onclick="deleteAccount()" style="padding:8px 16px; background:transparent; border:1px solid var(--red-500); color:var(--red-400); border-radius:var(--r-full); font-size:0.82rem; font-weight:600; cursor:pointer;" data-en="Delete Account" data-ar="حذف الحساب">Delete Account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script type="module" src="js/core/firebase-init.js"></script>
+<script src="js/ui/toasts.js"></script>
+<script src="js/ui/handlers.js"></script>
+<script src="js/modules/risk.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

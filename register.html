@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Health ID – SafeTour Health</title>
+  <meta name="description" content="Fill in your medical profile to generate your personalized QR Emergency Health ID for safe travel in Egypt." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2z" fill="#0ea5e9"/><path d="M16 8v16M8 16h16" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <span class="logo-text">SafeTour<span class="logo-accent">Health</span></span>
+    </a>
+    <div class="nav-actions">
+      <button class="lang-toggle" onclick="toggleLang()"><span class="lang-icon">🌐</span><span id="langLabel">العربية</span></button>
+      <button class="btn btn-outline" onclick="logout()" data-en="Sign Out" data-ar="خروج">Sign Out</button>
+    </div>
+  </div>
+</nav>
+
+<div class="register-page">
+  <div class="register-orb-1"></div>
+  <div class="register-container">
+
+    <!-- Header -->
+    <div class="register-header">
+      <div class="section-badge" data-en="🔒 Secure Registration" data-ar="🔒 تسجيل آمن">🔒 Secure Registration</div>
+      <h1 data-en="Create Your Health ID" data-ar="أنشئ هويتك الصحية">Create Your Health ID</h1>
+      <p data-en="Fill in your medical details carefully. This information is encrypted and only accessible via your personal QR code." data-ar="أدخل تفاصيلك الطبية بعناية. هذه المعلومات مشفرة ولا يمكن الوصول إليها إلا عبر رمز QR الخاص بك.">Fill in your medical details carefully. This information is encrypted and only accessible via your personal QR code.</p>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-steps" id="progressSteps">
+        <div class="progress-line" id="progressLine" style="width:0%"></div>
+        <div class="step-dot active" data-step="1">
+          <div class="step-dot-circle">01</div>
+          <div class="step-dot-label" data-en="Personal" data-ar="شخصي">Personal</div>
+        </div>
+        <div class="step-dot" data-step="2">
+          <div class="step-dot-circle">02</div>
+          <div class="step-dot-label" data-en="Medical" data-ar="طبي">Medical</div>
+        </div>
+        <div class="step-dot" data-step="3">
+          <div class="step-dot-circle">03</div>
+          <div class="step-dot-label" data-en="Emergency" data-ar="طوارئ">Emergency</div>
+        </div>
+        <div class="step-dot" data-step="4">
+          <div class="step-dot-circle">04</div>
+          <div class="step-dot-label" data-en="Review" data-ar="مراجعة">Review</div>
+        </div>
+      </div>
+      <div class="progress-info">
+        <span class="progress-text" id="progressText" data-en="Step 1 of 4 – Personal Information" data-ar="الخطوة 1 من 4 – المعلومات الشخصية">Step 1 of 4 – Personal Information</span>
+        <span class="progress-pct" id="progressPct">25%</span>
+      </div>
+    </div>
+
+    <!-- FORM STEPS -->
+    <form class="form-card" id="registerForm" novalidate>
+
+      <!-- STEP 1: Personal Info -->
+      <div class="form-step active" id="step1">
+        <div class="step-title">
+          <div class="step-title-icon">👤</div>
+          <div>
+            <h2 data-en="Personal Information" data-ar="المعلومات الشخصية">Personal Information</h2>
+            <p data-en="Basic details about you as a traveler." data-ar="تفاصيل أساسية عنك كمسافر.">Basic details about you as a traveler.</p>
+          </div>
+        </div>
+
+        <!-- Photo Upload -->
+        <div class="form-group">
+          <label class="form-label" data-en="Profile Photo (Optional)" data-ar="صورة الملف الشخصي (اختياري)">Profile Photo (Optional)</label>
+          <div class="photo-upload-area" id="photoUploadArea" onclick="triggerPhotoUpload()">
+            <input type="file" id="photoInput" accept="image/*" onchange="handlePhotoUpload(event)" />
+            <div class="upload-icon" id="uploadIcon">📷</div>
+            <div class="upload-text" id="uploadText">
+              <strong data-en="Click to upload" data-ar="انقر للتحميل">Click to upload</strong> <span data-en="or drag your photo here" data-ar="أو اسحب صورتك هنا">or drag your photo here</span><br/>
+              <span style="font-size:0.72rem;color:var(--text-muted)" data-en="JPG, PNG up to 5MB" data-ar="JPG، PNG حتى 5 ميجابايت">JPG, PNG up to 5MB</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="fullName" data-en="Full Name *" data-ar="الاسم الكامل *">Full Name *</label>
+            <input class="form-input" type="text" id="fullName" placeholder="John Michael Doe" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="nationality" data-en="Nationality *" data-ar="الجنسية *">Nationality *</label>
+            <select class="form-select" id="nationality" required>
+              <option value="" data-en="Select country..." data-ar="اختر الدولة...">Select country...</option>
+              <option>American</option><option>British</option><option>French</option><option>German</option>
+              <option>Italian</option><option>Spanish</option><option>Russian</option><option>Chinese</option>
+              <option>Japanese</option><option>Indian</option><option>Saudi Arabian</option><option>Emirati</option>
+              <option>Kuwaiti</option><option>Jordanian</option><option>Lebanese</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row col-3">
+          <div class="form-group">
+            <label class="form-label" for="age" data-en="Age *" data-ar="العمر *">Age *</label>
+            <input class="form-input" type="number" id="age" placeholder="35" min="1" max="120" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="gender" data-en="Gender *" data-ar="الجنس *">Gender *</label>
+            <select class="form-select" id="gender" required>
+              <option value="">Select...</option>
+              <option data-en="Male" data-ar="ذكر">Male</option>
+              <option data-en="Female" data-ar="أنثى">Female</option>
+              <option data-en="Other" data-ar="آخر">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="weight" data-en="Weight (kg)" data-ar="الوزن (كجم)">Weight (kg)</label>
+            <input class="form-input" type="number" id="weight" placeholder="70" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="email" data-en="Email Address *" data-ar="البريد الإلكتروني *">Email Address *</label>
+            <input class="form-input" type="email" id="email" placeholder="john@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone" data-en="Phone Number *" data-ar="رقم الهاتف *">Phone Number *</label>
+            <input class="form-input" type="tel" id="phone" placeholder="+1 555 0123" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="passportId" data-en="Passport / ID Number" data-ar="رقم جواز السفر / الهوية">Passport / ID Number</label>
+          <input class="form-input" type="text" id="passportId" placeholder="AB1234567" />
+        </div>
+
+        <div class="form-nav">
+          <div></div>
+          <button type="button" class="btn-next" onclick="goToStep(2)">
+            <span data-en="Next: Medical Info" data-ar="التالي: المعلومات الطبية">Next: Medical Info</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Medical Info -->
+      <div class="form-step" id="step2">
+        <div class="step-title">
+          <div class="step-title-icon">🏥</div>
+          <div>
+            <h2 data-en="Medical Information" data-ar="المعلومات الطبية">Medical Information</h2>
+            <p data-en="Critical health data for emergency use." data-ar="بيانات صحية حيوية للاستخدام في حالات الطوارئ.">Critical health data for emergency use.</p>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-en="Blood Type *" data-ar="فصيلة الدم *">Blood Type *</label>
+          <div class="blood-type-grid" id="bloodTypeGrid">
+            <button type="button" class="blood-btn" data-value="A+" onclick="selectBlood(this)">A+</button>
+            <button type="button" class="blood-btn" data-value="A-" onclick="selectBlood(this)">A−</button>
+            <button type="button" class="blood-btn" data-value="B+" onclick="selectBlood(this)">B+</button>
+            <button type="button" class="blood-btn" data-value="B-" onclick="selectBlood(this)">B−</button>
+            <button type="button" class="blood-btn" data-value="AB+" onclick="selectBlood(this)">AB+</button>
+            <button type="button" class="blood-btn" data-value="AB-" onclick="selectBlood(this)">AB−</button>
+            <button type="button" class="blood-btn" data-value="O+" onclick="selectBlood(this)">O+</button>
+            <button type="button" class="blood-btn" data-value="O-" onclick="selectBlood(this)">O−</button>
+          </div>
+          <input type="hidden" id="bloodType" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-en="Chronic Diseases" data-ar="الأمراض المزمنة">Chronic Diseases</label>
+          <div class="tags-display" id="diseasesTagDisplay" onclick="document.getElementById('diseasesInput').focus()">
+            <input class="tag-input-field" id="diseasesInput" type="text" placeholder="Type and press Enter..." onkeydown="addTag(event, 'diseases')" />
+          </div>
+          <div class="tag-hint" data-en="e.g. Diabetes, Hypertension, Asthma. Press Enter after each." data-ar="مثال: السكري، ارتفاع ضغط الدم، الربو. اضغط Enter بعد كل واحد.">e.g. Diabetes, Hypertension, Asthma. Press Enter after each.</div>
+          <input type="hidden" id="chronicDiseases" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-en="⚠️ Allergies" data-ar="⚠️ الحساسية">⚠️ Allergies</label>
+          <div class="tags-display" id="allergiesTagDisplay" onclick="document.getElementById('allergiesInput').focus()">
+            <input class="tag-input-field" id="allergiesInput" type="text" placeholder="Type and press Enter..." onkeydown="addTag(event, 'allergies')" />
+          </div>
+          <div class="tag-hint" data-en="e.g. Penicillin, Peanuts, Latex. Critical for emergency!" data-ar="مثال: البنسلين، الفول السوداني، اللاتكس. مهم جداً للطوارئ!">e.g. Penicillin, Peanuts, Latex. Critical for emergency!</div>
+          <input type="hidden" id="allergiesData" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" data-en="Current Medications" data-ar="الأدوية الحالية">Current Medications</label>
+          <div class="tags-display" id="medsTagDisplay" onclick="document.getElementById('medsInput').focus()">
+            <input class="tag-input-field" id="medsInput" type="text" placeholder="Type and press Enter..." onkeydown="addTag(event, 'meds')" />
+          </div>
+          <div class="tag-hint" data-en="e.g. Metformin 500mg, Lisinopril 10mg" data-ar="مثال: ميتفورمين 500 ملجم، ليزينوبريل 10 ملجم">e.g. Metformin 500mg, Lisinopril 10mg</div>
+          <input type="hidden" id="medications" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="conditions" data-en="Additional Medical Notes" data-ar="ملاحظات طبية إضافية">Additional Medical Notes</label>
+          <textarea class="form-textarea" id="conditions" placeholder="Any surgeries, implants, special conditions, or important medical history..." style="min-height:100px"></textarea>
+        </div>
+
+        <div class="form-nav">
+          <button type="button" class="btn-back" onclick="goToStep(1)">
+            <span data-en="← Back" data-ar="→ رجوع">← Back</span>
+          </button>
+          <button type="button" class="btn-next" onclick="goToStep(3)">
+            <span data-en="Next: Emergency Contact" data-ar="التالي: جهة الاتصال الطارئة">Next: Emergency Contact</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Emergency Contact -->
+      <div class="form-step" id="step3">
+        <div class="step-title">
+          <div class="step-title-icon">📞</div>
+          <div>
+            <h2 data-en="Emergency Contact" data-ar="جهة الاتصال الطارئة">Emergency Contact</h2>
+            <p data-en="Who should we call in case of an emergency?" data-ar="من يجب الاتصال به في حالة الطوارئ؟">Who should we call in case of an emergency?</p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="ecName" data-en="Contact Name *" data-ar="اسم جهة الاتصال *">Contact Name *</label>
+            <input class="form-input" type="text" id="ecName" placeholder="Jane Doe" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ecRelation" data-en="Relationship *" data-ar="العلاقة *">Relationship *</label>
+            <select class="form-select" id="ecRelation" required>
+              <option value="">Select...</option>
+              <option data-en="Spouse/Partner" data-ar="الزوج/الشريك">Spouse/Partner</option>
+              <option data-en="Parent" data-ar="أحد الوالدين">Parent</option>
+              <option data-en="Child" data-ar="الابن/البنت">Child</option>
+              <option data-en="Sibling" data-ar="الأخ/الأخت">Sibling</option>
+              <option data-en="Friend" data-ar="صديق">Friend</option>
+              <option data-en="Doctor" data-ar="طبيب">Doctor</option>
+              <option data-en="Other" data-ar="آخر">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="ecPhone" data-en="Phone Number *" data-ar="رقم الهاتف *">Phone Number *</label>
+            <input class="form-input" type="tel" id="ecPhone" placeholder="+1 555 9876" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ecEmail" data-en="Email (Optional)" data-ar="البريد الإلكتروني (اختياري)">Email (Optional)</label>
+            <input class="form-input" type="email" id="ecEmail" placeholder="jane@example.com" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="ecCountry" data-en="Country" data-ar="الدولة">Country</label>
+          <input class="form-input" type="text" id="ecCountry" placeholder="United States" />
+        </div>
+
+        <!-- Insurance Section -->
+        <div style="margin-top: 28px;">
+          <div class="step-title" style="margin-bottom: 16px; border: none; padding: 0;">
+            <div class="step-title-icon">🛡️</div>
+            <div>
+              <h2 style="font-size: 1rem;" data-en="Travel Insurance" data-ar="تأمين السفر">Travel Insurance</h2>
+              <p data-en="Optional but highly recommended for medical emergencies." data-ar="اختياري ولكن يُنصح به بشدة للطوارئ الطبية.">Optional but highly recommended for medical emergencies.</p>
+            </div>
+          </div>
+
+          <div class="toggle-section" onclick="toggleInsurance()">
+            <div>
+              <div class="toggle-label" data-en="I have travel insurance" data-ar="لدي تأمين سفر">I have travel insurance</div>
+              <div class="toggle-sub" data-en="Add your policy details for emergencies" data-ar="أضف تفاصيل بوليصتك للطوارئ">Add your policy details for emergencies</div>
+            </div>
+            <div class="toggle-switch" id="insuranceToggle">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+
+          <div class="insurance-fields hidden" id="insuranceFields">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="insProvider" data-en="Insurance Provider" data-ar="شركة التأمين">Insurance Provider</label>
+                <input class="form-input" type="text" id="insProvider" placeholder="AXA Health" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="insPolicyNum" data-en="Policy Number" data-ar="رقم البوليصة">Policy Number</label>
+                <input class="form-input" type="text" id="insPolicyNum" placeholder="AXA-123456" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="insPhone" data-en="Emergency Claims Phone" data-ar="هاتف المطالبات الطارئة">Emergency Claims Phone</label>
+                <input class="form-input" type="tel" id="insPhone" placeholder="+44 800 123 456" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="insExpiry" data-en="Policy Expiry" data-ar="انتهاء البوليصة">Policy Expiry</label>
+                <input class="form-input" type="date" id="insExpiry" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-nav">
+          <button type="button" class="btn-back" onclick="goToStep(2)">← Back</button>
+          <button type="button" class="btn-next" onclick="goToStep(4)">
+            <span data-en="Review & Submit" data-ar="مراجعة وإرسال">Review & Submit</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 4: Review -->
+      <div class="form-step" id="step4">
+        <div class="step-title">
+          <div class="step-title-icon">✅</div>
+          <div>
+            <h2 data-en="Review & Confirm" data-ar="مراجعة وتأكيد">Review & Confirm</h2>
+            <p data-en="Double-check your information before generating your Health ID." data-ar="تحقق من معلوماتك قبل إنشاء هويتك الصحية.">Double-check your information before generating your Health ID.</p>
+          </div>
+        </div>
+
+        <div id="reviewContent">
+          <!-- Filled dynamically -->
+        </div>
+
+        <div class="security-note">
+          🔒 <span data-en="Your data is encrypted with AES-256 and stored securely. Only visible via your QR code." data-ar="بياناتك مشفرة بـ AES-256 ومخزنة بأمان. لا تظهر إلا عبر رمز QR الخاص بك.">Your data is encrypted with AES-256 and stored securely. Only visible via your QR code.</span>
+        </div>
+
+        <div class="form-nav">
+          <button type="button" class="btn-back" onclick="goToStep(3)">← Back</button>
+          <button type="button" class="btn-submit" onclick="submitForm()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+            <span data-en="Generate My Health ID" data-ar="إنشاء هويتي الصحية">Generate My Health ID</span>
+          </button>
+        </div>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<script type="module" src="js/core/firebase-init.js"></script>
+<script src="js/ui/toasts.js"></script>
+<script src="js/ui/handlers.js"></script>
+<script src="js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authority Scanner — SafeTour Health</title>
+  <link rel="stylesheet" href="css/global.css">
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    .scanner-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 100px;
+      background: var(--grad-hero);
+    }
+    .scanner-container {
+      width: 100%;
+      max-width: 500px;
+      padding: 24px;
+      text-align: center;
+    }
+    #reader {
+      width: 100%;
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      border: 2px solid var(--border-light);
+      background: black;
+      margin-bottom: 24px;
+    }
+    .scanner-status {
+      padding: 16px;
+      border-radius: var(--r-md);
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    #result-panel {
+      display: none;
+      animation: fadeInUp 0.5s ease both;
+    }
+    .scan-success-card {
+      padding: 30px;
+      text-align: center;
+    }
+    .scan-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon"><svg viewBox="0 0 32 32" fill="none"><path d="M16 2C8.268 2 2 8.268 2 16s6.268 14 14 14 14-6.268 14-14S23.732 2 16 2z" fill="#0ea5e9"/><path d="M16 8v16M8 16h16" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <span class="logo-text">SafeTour<span class="logo-accent">Health</span></span>
+    </a>
+    <div class="nav-actions">
+       <a href="index.html" class="btn btn-outline" data-en="Home" data-ar="الرئيسية">Home</a>
+    </div>
+  </div>
+</nav>
+
+<div class="scanner-page">
+  <div class="scanner-container">
+    <div class="section-badge" data-en="🛂 Official Personnel Only" data-ar="🛂 للأفراد المخولين فقط">🛂 Official Personnel Only</div>
+    <h1 style="margin: 16px 0;" data-en="QR Emergency Scanner" data-ar="ماسح الطوارئ QR">QR Emergency Scanner</h1>
+    <p style="margin-bottom: 32px;" data-en="Point your camera at a SafeTour Health ID to instantly retrieve critical medical data." data-ar="وجه الكاميرا نحو هوية SafeTour الصحية لاسترداد البيانات الطبية الحيوية فوراً.">Point your camera at a SafeTour Health ID to instantly retrieve critical medical data.</p>
+
+    <div id="reader"></div>
+
+    <div class="scanner-status" id="scannerStatus" data-en="Waiting for camera permission..." data-ar="في انتظار إذن الكاميرا...">Waiting for camera permission...</div>
+
+    <div id="result-panel">
+      <div class="glass-card scan-success-card">
+        <div class="scan-icon">✅</div>
+        <h3 style="margin-bottom: 8px;" data-en="ID Recognized" data-ar="تم التعرف على الهوية">ID Recognized</h3>
+        <p style="margin-bottom: 24px;" data-en="Profile linked successfully. Access medical records below." data-ar="تم ربط الملف بنجاح. ادخل على السجلات الطبية أدناه.">Profile linked successfully. Access medical records below.</p>
+        <a href="" id="viewProfileBtn" class="btn btn-primary" style="width: 100%; justify-content: center;">
+             <span data-en="View Emergency Profile" data-ar="عرض ملف الطوارئ">View Emergency Profile</span>
+        </a>
+        <button class="btn btn-outline" style="width: 100%; justify-content: center; margin-top: 12px;" onclick="restartScanner()" data-en="Scan Another" data-ar="مسح رمز آخر">Scan Another</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/ui/handlers.js"></script>
+<script src="js/ui/toasts.js"></script>
+<script>
+  let html5QrCode;
+
+  function onScanSuccess(decodedText, decodedResult) {
+    console.log(`Code matched = ${decodedText}`, decodedResult);
+    
+    // Stop scanner
+    html5QrCode.stop().then(() => {
+      document.getElementById('reader').style.display = 'none';
+      document.getElementById('scannerStatus').style.display = 'none';
+      
+      const panel = document.getElementById('result-panel');
+      panel.style.display = 'block';
+      
+      const viewBtn = document.getElementById('viewProfileBtn');
+      viewBtn.href = decodedText; // Should be the /emergency.html?id=... URL
+      
+      window.showToast("Scan Success!", "success");
+    }).catch((err) => {
+      console.warn(err);
+    });
+  }
+
+  function onScanFailure(error) {
+    // console.warn(`Code scan error = ${error}`);
+  }
+
+  function startScanner() {
+    html5QrCode = new Html5Qrcode("reader");
+    const config = { fps: 10, qrbox: { width: 250, height: 250 } };
+
+    html5QrCode.start({ facingMode: "environment" }, config, onScanSuccess, onScanFailure)
+      .then(() => {
+        document.getElementById('scannerStatus').textContent = "Scanning... Place QR code inside the box.";
+      })
+      .catch((err) => {
+        document.getElementById('scannerStatus').textContent = "Camera Error: " + err;
+        window.showToast("Could not access camera", "error");
+      });
+  }
+
+  function restartScanner() {
+    document.getElementById('reader').style.display = 'block';
+    document.getElementById('scannerStatus').style.display = 'block';
+    document.getElementById('result-panel').style.display = 'none';
+    startScanner();
+  }
+
+  document.addEventListener('DOMContentLoaded', startScanner);
+</script>
+</body>
+</html>
